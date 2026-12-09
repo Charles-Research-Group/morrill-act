@@ -223,6 +223,29 @@ ui <- page_sidebar(
       historic and present-day Tribal lands.'
     ),
     
+    tags$style(HTML("
+      #variable_unit_table table {
+        width: 100%;
+        table-layout: fixed;
+      }
+    
+      #variable_unit_table th:nth-child(1),
+      #variable_unit_table td:nth-child(1) {
+        width: 23%;
+      }
+    
+      #variable_unit_table th:nth-child(2),
+      #variable_unit_table td:nth-child(2) {
+        width: 65%;
+      }
+    
+      #variable_unit_table th:nth-child(3),
+      #variable_unit_table td:nth-child(3) {
+        width: 12%;
+        white-space: nowrap;
+      }
+    ")),    
+    
     tableOutput('variable_unit_table'),
     
     # ---------------------------------------------------------
@@ -277,7 +300,16 @@ ui <- page_sidebar(
       div(
         id = 'violin-wrap',
         style = 'width: 50%; padding: 20px;',
-        p('Description goes here'),
+        p(
+          'Explore the distribution of differences in food system and 
+          environmental indicators between historic and present-day Tribal 
+          lands. Each blue dot represents a Tribal Nation with historic 
+          land parcels associated with the selected land-grant institution(s). 
+          The table below reports the mean and median changes for each 
+          indicator across the selected Tribal Nations.The red diamond indicates 
+          the mean, and the horizontal red line indicates no difference between 
+          historic and present-day lands.'
+        ),
         plotlyOutput('violin_plot', width = '100%', height = '60vh')
       ),
       div(style = 'overflow-x: auto;', tableOutput('violin_plot_table'))
@@ -286,7 +318,15 @@ ui <- page_sidebar(
       'Scatterplots',
       div(
         style = 'padding: 20px;',
-        p('Description goes here'),
+        p(
+          'Explore relationships between differences in food insecurity, 
+          agricultural productivity potential, temperature, and precipitation 
+          across historic and present-day Tribal lands. Each circle represents 
+          a Tribal Nation, with its size reflecting the acreage of historic 
+          land parcels associated with the selected land-grant institution(s). 
+          Hover over a circle to view individual Tribal Nation results and 
+          associated acreage.'
+        ),
         plotlyOutput('prod_sec_scatterplot', width = '100%', height = '40vh'),
         plotlyOutput(
           'temp_precip_scatterplot',
@@ -295,14 +335,16 @@ ui <- page_sidebar(
         )
       )
     ),
-    tabPanel('By tribe', div(
+    tabPanel(title = 'Seasonal Climate', value = 'By tribe', div(
       style = 'padding: 20px;',
       p(
-        'If historical or present-day values are unavailable for a tribe, '
-        ,
-        'the corresponding table entry will be left blank. Percent change is only '
-        ,
-        'shown when both values are available.'
+        'Explore monthly temperature and precipitation profiles for 
+        individual Tribal Nations, with 95% confidence intervals 
+        illustrating variability in the estimates. Select a Tribal Nation 
+        to compare seasonal climate conditions between historic and 
+        present-day lands, where available. Present-day climate profiles 
+        are also available for Tribal Nations without historic land 
+        parcels associated with the Morrill Act.'
       ),
       plotlyOutput(
         'plot_temp_precip_for_tribe_gg',
