@@ -436,33 +436,52 @@ server <- function(input, output, session) {
   # PLOTS
   # ============================================================
   output$variable_unit_table <- renderTable({
-    data.frame(
-      Variable = c(
-        'Food Insecurity',
-        'Child Food Insecurity',
-        'Cost Per Meal',
-        'Budget Shortfall',
-        'Food Productivity',
-        'FP: Small Grains',
-        'FP: Soybeans',
-        'FP: Corn',
-        'Temperature',
-        'Precipitation'
-      ),
-      Unit = c(
-        'Description goes here',
-        'Description goes here',
-        'Description goes here',
-        'Description goes here',
-        'Description goes here',
-        'Description goes here',
-        'Description goes here',
-        'Description goes here',
-        'Description goes here',
-        'Description goes here'
+      data.frame(
+        Variable = c(
+          'Food Insecurity',
+          'Child Food Insecurity',
+          'Cost Per Meal',
+          'Budget Shortfall',
+          'Food Productivity',
+          'FP: Small Grains',
+          'FP: Soybeans',
+          'FP: Corn',
+          'Temperature',
+          'Precipitation'
+        ),
+        Description = c(
+          'Estimated percentage of the population experiencing food insecurity.',
+          'Estimated percentage of children experiencing food insecurity.',
+          'Estimated average cost of a meal at the county level.',
+          'Estimated total annual food budget shortfall among food-insecure individuals within a county.',
+          'Relative soil productivity potential for commodity crop production, as measured by the National Commodity Crop Productivity Index (NCCPI).',
+          'Relative soil productivity potential for small grain production.',
+          'Relative soil productivity potential for soybean production.',
+          'Relative soil productivity potential for corn production.',
+          'Average monthly air temperature.',
+          'Total monthly precipitation.'
+        ),
+        Unit = c(
+          '%',
+          '%',
+          'USD/meal',
+          'USD/year',
+          'Index (0–1)',
+          'Index (0–1)',
+          'Index (0–1)',
+          'Index (0–1)',
+          '°C',
+          'mm'
+        )
       )
-    )
-  })
+    }, 
+    striped = TRUE,
+    bordered = FALSE,
+    hover = TRUE,
+    spacing = 's',
+    width = '100%',
+    align = 'lll'
+  )
   
   output$violin_plot <- renderPlotly({
     req(input$var)
