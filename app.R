@@ -75,23 +75,196 @@ ui <- page_sidebar(
     uiOutput('page_select_input')
   ),
   tabsetPanel(
-    id = 'page',
-    tabPanel('Home', div(
-      style = 'margin: 20px;',
-      p(
-        'The Morrill Land-Grant Acts of 1862 and 1890 were federal laws that funded
-        the creation of public colleges focused on agriculture and engineering.
-        The 1862 Act granted states 30,000 acres of federal land to sell or develop
-        for each of their representatives and senators in Congress. In total, nearly
-        11 million acres, used to fund 52 land-grant universities, had been obtained
-        through the violence-backed dispossession of Indigenous tribes.'
+  id = 'page',
+  
+  tabPanel('Home', div(
+    style = 'margin: 20px; max-width: 1400px;',
+    
+    h2('Land-Grant Legacies: An Indigenous Food Systems Atlas'),
+    
+    # ---------------------------------------------------------
+    # Historical Context
+    # ---------------------------------------------------------
+    
+    h3('Historical Context'),
+    
+    p(
+      'The Morrill Land-Grant Act of 1862 established a system of 
+      higher education in the United States with a mission to expand 
+      educational access and advance practical sciences, including 
+      agriculture and engineering. However, the establishment of 
+      these institutions came at a significant cost to Indigenous 
+      Nations. Nearly 11 million acres of land, acquired through 
+      the forced dispossession of Indigenous peoples, were distributed 
+      to generate financial resources for 52 land-grant universities.'
+    ),
+    
+    p(
+      'In 2020, the ',
+      tags$em('Land-Grab Universities'),
+      ' investigation by High Country News documented the extensive 
+      connections between Indigenous land dispossession and the 
+      founding of these institutions. Their publicly available 
+      dataset (',
+      tags$a(
+        href = 'https://www.landgrabu.org',
+        target = '_blank',
+        'landgrabu.org'
       ),
-      p(
-        'This app contains data visualizations exploring crop production, food
-        insecurity, and climate trends in Indigenous tribes affected by the law.'
+      ') connects individual parcels of land distributed through 
+      the Morrill Act to the Indigenous Nations from whom they were 
+      taken and the universities that financially benefited from them.'
+    ),
+    
+    # ---------------------------------------------------------
+    # About This Project
+    # ---------------------------------------------------------
+    
+    h3('About This Project'),
+    
+    p(
+      'Land-Grant Legacies builds upon the Land-Grab Universities 
+      investigation by exploring the relationship between historical 
+      land dispossession and contemporary Indigenous food systems. 
+      This project extends the existing work in two key ways:'
+    ),
+    
+    tags$ol(
+      tags$li(
+        strong('Connecting historic Indigenous Nations to present-day Tribal lands. '),
+        'Historical land cession records are used to connect the 
+        Indigenous Nations identified in the original Land-Grab 
+        Universities dataset with their associated present-day 
+        federally recognized Tribal lands.'
       ),
-      tableOutput('variable_unit_table')
-    )),
+      
+      tags$li(
+        strong('Assessing the implications of land dispossession for contemporary food systems. '),
+        'Contemporary food insecurity, agricultural productivity 
+        potential, and climate data are integrated with historical 
+        land records to investigate differences in food system and 
+        environmental conditions between dispossessed lands and 
+        present-day Tribal lands.'
+      )
+    ),
+    
+    p(
+      'The resulting spatial analysis enables comparisons between 
+      two categories of land:'
+    ),
+    
+    tags$ul(
+      tags$li(
+        strong('Historic Tribal Lands: '),
+        'Lands dispossessed from Indigenous Nations and subsequently 
+        distributed through the Morrill Act of 1862, linked to their 
+        associated present-day federally recognized Tribal lands.'
+      ),
+      
+      tags$li(
+        strong('Present-Day Tribal Lands: '),
+        'Contemporary federally recognized Tribal lands, including 
+        reservations and off-reservation trust lands, associated 
+        with those same Indigenous Nations.'
+      )
+    ),
+    
+    p(
+      'Both categories are evaluated using contemporary food system 
+      and environmental datasets. The distinction between historic 
+      and present-day lands refers to their historical relationship 
+      with Indigenous Nations, rather than the time period of the data.'
+    ),
+    
+    p(
+      'This project aims to expand our understanding of the lasting 
+      implications of land dispossession, support data accessibility 
+      for Indigenous Nations, and inform conversations around the 
+      responsibilities of land-grant institutions in advancing 
+      Indigenous food sovereignty.'
+    ),
+    
+    # ---------------------------------------------------------
+    # Exploring the Atlas
+    # ---------------------------------------------------------
+    
+    h3('Exploring the Atlas'),
+    
+    p(
+      'This interactive atlas allows users to explore food system 
+      and environmental conditions across Indigenous Nations affected 
+      by the Morrill Act. Users can compare distributions of individual 
+      food system indicators, investigate relationships between 
+      indicators, explore results for individual Tribal Nations, 
+      and visualize the spatial relationships between historic 
+      Tribal lands, present-day Tribal lands, and land-grant universities.'
+    ),
+    
+    # ---------------------------------------------------------
+    # Understanding the Data
+    # ---------------------------------------------------------
+    
+    h3('Understanding the Data'),
+    
+    p(
+      'The atlas integrates publicly available datasets from Feeding 
+      America’s ',
+      tags$em('Map the Meal Gap'),
+      ' (2018), the USDA Natural Resources Conservation Service’s 
+      National Commodity Crop Productivity Index (2022), and the 
+      Global Climate Monitor (1980–2020, at five-year intervals).'
+    ),
+    
+    p(
+      'The table below describes each variable and its original 
+      unit of measurement. Visualizations throughout the atlas may 
+      present these variables as absolute values, absolute differences, 
+      or percentage changes to facilitate comparisons between 
+      historic and present-day Tribal lands.'
+    ),
+    
+    tableOutput('variable_unit_table'),
+    
+    # ---------------------------------------------------------
+    # Data Limitations and Interpretation
+    # ---------------------------------------------------------
+    
+    h3('Data Limitations and Interpretation'),
+    
+    p(
+      'The datasets used in this atlas vary in spatial resolution 
+      and are not necessarily representative of the specific 
+      conditions or experiences of Indigenous communities. In 
+      particular, food insecurity indicators are derived from 
+      county-level estimates, which may encompass populations and 
+      geographic areas extending well beyond Tribal boundaries. 
+      Indicators such as total food budget shortfall are particularly 
+      sensitive to these differences in spatial scale and population size.'
+    ),
+    
+    p(
+      'Indigenous food sovereignty extends well beyond the quantitative 
+      indicators presented in this atlas. It encompasses the rights 
+      of Indigenous peoples to define, govern, and sustain their own 
+      food systems, including access to traditional foods, cultural 
+      practices, relationships with land, and the intergenerational 
+      transmission of knowledge. Many of these dimensions are not 
+      captured by existing publicly available datasets.'
+    ),
+    
+    p(
+      'Comparisons between historic and present-day Tribal lands 
+      are intended to illuminate differences in contemporary food 
+      system and environmental conditions, rather than establish 
+      causal relationships. Improvements in individual indicators, 
+      such as greater agricultural productivity potential on 
+      present-day Tribal lands, should not be interpreted as benefits 
+      of land dispossession. The cultural, social, ecological, and 
+      economic consequences of dispossession cannot be fully 
+      represented through these quantitative comparisons.'
+    )
+    
+  )),
     tabPanel(
       'Violin plots',
       tags$style(
